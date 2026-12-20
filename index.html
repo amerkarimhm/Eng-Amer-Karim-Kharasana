@@ -123,7 +123,8 @@ section{padding:64px 0;border-bottom:1px solid var(--line)}
 .break{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}
 .break h4{margin:0 0 10px;font-size:.92rem;color:#f0e6d9;font-weight:700}
 .break ul{list-style:none;margin:0;padding:0;font-size:.87rem}
-.break li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px dashed rgba(255,255,255,.07);color:#e6d7c2;font-size:1rem;font-weight:500}
+.break li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px dashed rgba(255,255,255,.07);color:#e6d7c2;font-size:.96rem;font-weight:500;flex-wrap:wrap}
+.break li b{white-space:nowrap}
 .break li b{color:#f6efe6;font-variant-numeric:tabular-nums}
 .note{font-size:.85rem;color:var(--mut);margin-top:14px}
 .note.warn{color:#ffc3ad;background:rgba(255,155,122,.09);border:1px solid rgba(255,155,122,.3);border-radius:10px;padding:10px 12px}
@@ -463,7 +464,7 @@ footer .links{display:flex;gap:14px;flex-wrap:wrap}
       ["حجم العنصر الواحد "+ltr(fmt(state.len,2)+" × "+fmt(state.wid,2)+" × "+fmt(state.hgt/100,2)+" م"), fmt(r.one,3)+" م³"],
       ["عدد العناصر "+ltr(fmt(state.cnt))+" → الحجم الصافي", fmt(r.net,3)+" م³"],
       ["الحجم الجاف "+ltr("× "+fmt(DRY,2)), fmt(r.dry,3)+" م³"],
-      ["أسمنت — نصيبه من الأجزاء "+ltr("("+fmt(MIX[state.mix].a)+" من "+fmt(r.sum)+")"), ltr(fmt(r.cemVol,3)+" م³ × ١٤٤٠ كجم/م³")+" = "+fmt(r.cemKg,1)+" كجم"],
+      ["أسمنت "+ltr("("+fmt(MIX[state.mix].a)+" من "+fmt(r.sum)+")"), ltr(fmt(r.cemVol,3)+" م³ × ١٤٤٠ كجم/م³")+" = "+fmt(r.cemKg,1)+" كجم"],
       ["رمل "+ltr("("+fmt(MIX[state.mix].b)+" من "+fmt(r.sum)+")"), fmt(r.sandVol,3)+" م³"],
       ["زلط (حصى) — "+ltr(fmt(MIX[state.mix].c)+" من "+fmt(r.sum)), fmt(r.gravVol,3)+" م³"],
       ["بعد هالك "+fmt(state.waste)+"٪ — أسمنت", fmt(r.cemKgW,1)+" كجم"],
