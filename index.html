@@ -49,31 +49,44 @@ nav.mainnav a:hover,nav.mainnav a:focus{color:var(--ink);background:#2e281f}
 .chip b{color:var(--ac);font-weight:700}
 
 /* scene: mixer site */
-.scene{position:relative;height:340px;border-radius:20px;border:1px solid var(--line);background:linear-gradient(180deg,#2a241d 0%,#1e1a15 100%);overflow:hidden}
+.scene{position:relative;height:340px;border-radius:20px;border:1px solid var(--line);background:linear-gradient(180deg,#2c251d 0%,#1d1915 100%);overflow:hidden}
 .scene .cap{position:absolute;top:10px;left:14px;font-size:.74rem;color:#9c8d7b;z-index:5}
-.ground{position:absolute;left:0;right:0;bottom:0;height:64px;background:
-  repeating-linear-gradient(45deg,#33291d 0 8px,#2b231a 8px 16px);border-top:1px solid #4a3a26}
-.mixer{position:absolute;bottom:64px;right:34px;width:200px;height:150px}
-.mixer .drum{position:absolute;right:14px;bottom:26px;width:118px;height:112px;border-radius:50% 50% 46% 46%;background:conic-gradient(from 0deg,#c8821f,#e8a13a 25%,#a9681a 50%,#e8a13a 75%,#c8821f);box-shadow:inset 0 0 24px rgba(0,0,0,.5),0 10px 22px rgba(0,0,0,.45);animation:spin 9s linear infinite}
-.mixer .drum:after{content:"";position:absolute;inset:26px;border-radius:50%;border:3px dashed rgba(0,0,0,.28)}
+.ground{position:absolute;left:0;right:0;bottom:0;height:56px;background:
+  repeating-linear-gradient(45deg,#352a1e 0 8px,#2b231a 8px 16px);border-top:1px solid #4a3a26}
+/* mixer */
+.mixer{position:absolute;bottom:56px;right:26px;width:212px;height:150px}
+.mixer .body{position:absolute;right:8px;bottom:0;width:150px;height:74px;border-radius:10px;background:linear-gradient(180deg,#7a6446,#5c4b32);box-shadow:0 8px 18px rgba(0,0,0,.4)}
+.mixer .body:after{content:"";position:absolute;left:16px;right:16px;bottom:12px;height:6px;border-radius:3px;background:rgba(0,0,0,.22)}
+.mixer .legL,.mixer .legR{position:absolute;bottom:-10px;width:9px;height:18px;border-radius:3px;background:#4a3d2c}
+.mixer .legL{right:34px}.mixer .legR{right:120px}
+.mixer .drum{position:absolute;right:24px;bottom:52px;width:116px;height:110px;border-radius:50% 50% 44% 44%;background:conic-gradient(from 20deg,#e8a13a,#c8821f 22%,#a9681a 46%,#e8a13a 68%,#c8821f);box-shadow:inset 0 0 22px rgba(0,0,0,.45),0 8px 20px rgba(0,0,0,.45);animation:spin 9s linear infinite}
+.mixer .drum:after{content:"";position:absolute;inset:24px;border-radius:50%;border:3px dashed rgba(60,30,0,.35)}
+.mixer .mouth{position:absolute;right:132px;bottom:92px;width:16px;height:22px;border-radius:6px;background:#8a6a2c}
+.mixer .chute{position:absolute;right:96px;bottom:66px;width:104px;height:14px;border-radius:5px;background:linear-gradient(90deg,#5c4b32,#a9681a);transform:rotate(-16deg);transform-origin:right center;box-shadow:0 4px 10px rgba(0,0,0,.35)}
+.mixer .wheel{position:absolute;right:118px;bottom:-12px;width:34px;height:34px;border-radius:50%;background:#3b332a;border:5px solid #6c5a3f;animation:spin 2.8s linear infinite}
+.mixer .tow{position:absolute;right:-14px;bottom:16px;width:34px;height:8px;border-radius:4px;background:#5c4b32}
 @keyframes spin{to{transform:rotate(360deg)}}
-.mixer .frame{position:absolute;left:6px;bottom:0;width:74px;height:96px;border:4px solid #6c5a3f;border-top:none;border-radius:0 0 8px 8px}
-.mixer .wheel{position:absolute;left:26px;bottom:-6px;width:26px;height:26px;border-radius:50%;background:#3b332a;border:4px solid #6c5a3f;animation:spin 2.6s linear infinite}
-.mixer .chute{position:absolute;left:-30px;bottom:64px;width:74px;height:12px;border-radius:4px;background:linear-gradient(90deg,#8a6a2c,#c8821f);transform:rotate(18deg);transform-origin:right center}
-.drop{position:absolute;left:8px;bottom:78px;width:10px;height:10px;border-radius:3px;background:var(--sand);animation:drop 1.8s linear infinite}
-.drop:nth-of-type(2){animation-delay:.45s;background:#b7a48b}
-.drop:nth-of-type(3){animation-delay:.9s;background:#8d7a63}
-.drop:nth-of-type(4){animation-delay:1.35s;background:#c8b49a}
-@keyframes drop{0%{transform:translate(0,-6px);opacity:0}20%{opacity:1}100%{transform:translate(-24px,54px) rotate(160deg);opacity:0}}
-.barrow{position:absolute;bottom:64px;left:44px;width:132px;height:66px}
-.barrow .tray{position:absolute;left:0;right:18px;bottom:12px;height:38px;background:linear-gradient(180deg,#8d7a63,#6d5c47);clip-path:polygon(0 0,100% 0,86% 100%,10% 100%);border-radius:3px}
-.barrow .mix{position:absolute;left:6px;right:26px;bottom:34px;height:16px;border-radius:10px 10px 0 0;background:linear-gradient(180deg,#b9a58a,#8d7a63)}
-.barrow .wheel{position:absolute;right:6px;bottom:0;width:26px;height:26px;border-radius:50%;background:#3b332a;border:4px solid #6c5a3f;animation:spin 3.4s linear infinite}
-.barrow .leg{position:absolute;left:2px;bottom:0;width:5px;height:16px;background:#6c5a3f}
-.pile{position:absolute;bottom:64px;left:196px;width:120px;height:44px;background:linear-gradient(180deg,#c8b49a,#9c8871);clip-path:polygon(0 100%,50% 0,100% 100%);opacity:.95}
-.shovel{position:absolute;bottom:70px;left:330px;width:8px;height:78px;background:#7a6446;border-radius:4px;transform:rotate(14deg)}
-.shovel:after{content:"";position:absolute;left:-9px;bottom:-16px;width:26px;height:22px;border-radius:0 0 12px 12px;background:#9aa0a6}
-.tagbadge{position:absolute;bottom:14px;right:26px;background:rgba(23,21,18,.82);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:.8rem;color:#e6d9c8;z-index:4}
+/* pouring aggregate */
+.pour{position:absolute;left:auto;right:196px;bottom:104px;width:26px;height:80px}
+.pour i{position:absolute;display:block;width:9px;height:9px;border-radius:2px;background:var(--sand);animation:drop 1.7s linear infinite}
+.pour i:nth-child(1){left:2px;animation-delay:0s}
+.pour i:nth-child(2){left:9px;animation-delay:.42s;background:#b7a48b}
+.pour i:nth-child(3){left:4px;animation-delay:.85s;background:#8d7a63}
+.pour i:nth-child(4){left:11px;animation-delay:1.28s;background:#c8b49a}
+@keyframes drop{0%{transform:translate(0,-4px) rotate(0);opacity:0}15%{opacity:1}100%{transform:translate(-46px,74px) rotate(200deg);opacity:0}}
+/* barrow */
+.barrow{position:absolute;bottom:56px;left:34px;width:150px;height:74px}
+.barrow .tray{position:absolute;left:0;right:26px;bottom:16px;height:40px;background:linear-gradient(180deg,#9a866d,#6d5c47);clip-path:polygon(0 0,100% 0,84% 100%,12% 100%);border-radius:4px}
+.barrow .mix{position:absolute;left:8px;right:36px;bottom:42px;height:16px;border-radius:12px 12px 0 0;background:linear-gradient(180deg,#c0ab8f,#8d7a63)}
+.barrow .wheel{position:absolute;right:4px;bottom:0;width:30px;height:30px;border-radius:50%;background:#3b332a;border:5px solid #6c5a3f;animation:spin 3.6s linear infinite}
+.barrow .leg{position:absolute;left:6px;bottom:0;width:6px;height:18px;border-radius:3px;background:#6c5a3f}
+.barrow .handle{position:absolute;left:-22px;bottom:44px;width:30px;height:7px;border-radius:4px;background:#5c4b32;transform:rotate(-8deg)}
+/* sand pile + shovel */
+.pile{position:absolute;bottom:56px;left:206px;width:104px;height:42px;background:linear-gradient(180deg,#c8b49a,#9c8871);clip-path:polygon(0 100%,50% 0,100% 100%);opacity:.95}
+.pile:after{content:"";position:absolute;left:18px;top:18px;width:8px;height:8px;border-radius:2px;background:rgba(0,0,0,.16);box-shadow:22px 6px 0 rgba(0,0,0,.13),40px -2px 0 rgba(0,0,0,.1)}
+.shovel{position:absolute;bottom:64px;left:326px;width:7px;height:72px;background:#7a6446;border-radius:4px;transform:rotate(16deg)}
+.shovel:after{content:"";position:absolute;left:-8px;bottom:-15px;width:24px;height:20px;border-radius:0 0 11px 11px;background:#9aa0a6}
+.tagbadge{position:absolute;bottom:12px;right:26px;background:rgba(23,21,18,.84);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:.8rem;color:#e6d9c8;z-index:4}
 .tagbadge b{color:var(--ac)}
 
 /* sections */
@@ -192,13 +205,16 @@ footer .links{display:flex;gap:14px;flex-wrap:wrap}
       <div class="cap">خلاطة موقع ومقطورة نقل الخلطة</div>
       <div class="ground"></div>
       <div class="mixer">
-        <span class="frame"></span>
+        <span class="legL"></span><span class="legR"></span>
+        <span class="body"></span>
         <span class="drum"></span>
+        <span class="mouth"></span>
         <span class="chute"></span>
+        <span class="tow"></span>
         <span class="wheel"></span>
       </div>
-      <span class="drop"></span><span class="drop"></span><span class="drop"></span><span class="drop"></span>
-      <div class="barrow"><span class="mix"></span><span class="tray"></span><span class="leg"></span><span class="wheel"></span></div>
+      <div class="pour"><i></i><i></i><i></i><i></i></div>
+      <div class="barrow"><span class="mix"></span><span class="tray"></span><span class="handle"></span><span class="leg"></span><span class="wheel"></span></div>
       <div class="pile"></div>
       <div class="shovel"></div>
       <div class="tagbadge">خلطة <b id="sceneMix">١ : ٢ : ٤</b></div>
