@@ -303,7 +303,7 @@ footer .links{display:flex;gap:14px;flex-wrap:wrap}
         <div class="big"><span id="bagsOut">٢٠</span><small>شيكارة</small></div>
         <div class="alt">
           <div><b id="sandOut">١٫٣٩ م³</b><span>رمل</span></div>
-          <div><b id="gravOut">٢٫٧٧ م³</b><span>زلط</span></div>
+          <div><b id="gravOut">٢٫٧٧ م³</b><span>زلط (حصى)</span></div>
         </div>
         <div class="alt" style="margin-top:10px">
           <div><b id="waterOut">٤٩٩ لتر</b><span>مياه</span></div>
@@ -465,7 +465,7 @@ footer .links{display:flex;gap:14px;flex-wrap:wrap}
       ["الحجم الجاف "+ltr("× "+fmt(DRY,2)), fmt(r.dry,3)+" م³"],
       ["أسمنت — نصيبه من الأجزاء "+ltr("("+fmt(MIX[state.mix].a)+" من "+fmt(r.sum)+")"), ltr(fmt(r.cemVol,3)+" م³ × ١٤٤٠ كجم/م³")+" = "+fmt(r.cemKg,1)+" كجم"],
       ["رمل "+ltr("("+fmt(MIX[state.mix].b)+" من "+fmt(r.sum)+")"), fmt(r.sandVol,3)+" م³"],
-      ["زلط "+ltr("("+fmt(MIX[state.mix].c)+" من "+fmt(r.sum)+")"), fmt(r.gravVol,3)+" م³"],
+      ["زلط (حصى) — "+ltr(fmt(MIX[state.mix].c)+" من "+fmt(r.sum)), fmt(r.gravVol,3)+" م³"],
       ["بعد هالك "+fmt(state.waste)+"٪ — أسمنت", fmt(r.cemKgW,1)+" كجم"],
       ["شكاير "+ltr(fmt(state.bag)+" كجم")+" قبل التقريب", fmt(r.bagsExact,2)+" شيكارة"],
       ["مياه "+ltr("× ٠٫٥")+" من وزن الأسمنت", fmt(Math.round(r.waterL))+" لتر"],
