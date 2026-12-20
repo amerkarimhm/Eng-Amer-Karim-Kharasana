@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>خرسانة — Eng Amer Karim · AK125 | حاسبة مكونات الخلطة الخرسانية</title>
+<meta name="description" content="حاسبة مكونات الخلطة الخرسانية: حجم العنصر، ثم الأسمنت بالشكاير والرمل والزلط والمياه بعدد الخلطات، على معامل الحجم الجاف ١٫٥٤ ونسبة هالك قابلة للتعديل.">
+<meta name="author" content="Eng Amer Karim">
+<meta property="og:title" content="خرسانة — Eng Amer Karim · AK125">
+<meta property="og:description" content="احسب شكاير الأسمنت والرمل والزلط والمياه لأي عنصر خرساني بنسبة خلط تختارها.">
+<meta property="og:type" content="website">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Eng Amer Karim","identifier":"AK125","url":"https://eng-amer-karim.vercel.app/","jobTitle":"Engineer","sameAs":["https://github.com/amerkarimhm","https://www.youtube.com/@Elfolazy","https://www.instagram.com/amer_karim181","https://cv-amer.vercel.app/"]}
+</script>
+<style>
+:root{
+  --bg:#171512; --bg2:#211d18; --card:#241f19; --line:#3a3229;
+  --ink:#f6efe6; --mut:#b6a795; --ac:#e8a13a; --ac2:#c8821f;
+  --sand:#d9b483; --warn:#ff9b7a; --r:16px;
+  --ff:"Segoe UI",Tahoma,"Noto Naskh Arabic",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:linear-gradient(180deg,#171512,#1d1a16 55%,#171512);color:var(--ink);font-family:var(--ff);line-height:1.85;-webkit-font-smoothing:antialiased}
+a{color:var(--ac);text-decoration:none}
+h1,h2,h3{line-height:1.45;margin:0 0 12px}
+h1{font-size:clamp(1.6rem,4.4vw,2.6rem);font-weight:800}
+h2{font-size:clamp(1.25rem,3vw,1.8rem);font-weight:700}
+h3{font-size:1.05rem;font-weight:700}
+p{margin:0 0 14px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+header.top{position:sticky;top:0;z-index:40;background:rgba(23,21,18,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .inner{max-width:1180px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:.98rem}
+.badge{border:1px solid var(--ac2);color:var(--ac);border-radius:999px;padding:2px 10px;font-size:.78rem;letter-spacing:.5px}
+nav.mainnav{display:flex;gap:4px;flex-wrap:wrap;margin-inline-start:auto}
+nav.mainnav a{color:var(--mut);font-size:.9rem;padding:6px 10px;border-radius:9px;transition:.18s}
+nav.mainnav a:hover,nav.mainnav a:focus{color:var(--ink);background:#2e281f}
+.snd{margin-inline-start:6px;background:#2e281f;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:.82rem;cursor:pointer;font-family:inherit}
+.snd:hover{border-color:var(--ac2)}
+
+/* hero */
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line);background:radial-gradient(1000px 400px at 76% -10%,#4a3a1e 0%,#241f19 55%,#171512 100%)}
+.hero .inner{padding:56px 20px 96px;max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1.06fr .94fr;gap:34px;align-items:center}
+.hero h1 span.hl{color:var(--ac)}
+.hero p.lead{color:#e0d3c2;font-size:1.03rem;max-width:52ch}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.chip{border:1px solid var(--line);background:#2a241d;border-radius:999px;padding:6px 13px;font-size:.84rem;color:#e6d9c8}
+.chip b{color:var(--ac);font-weight:700}
+
+/* scene: mixer site */
+.scene{position:relative;height:340px;border-radius:20px;border:1px solid var(--line);background:linear-gradient(180deg,#2a241d 0%,#1e1a15 100%);overflow:hidden}
+.scene .cap{position:absolute;top:10px;left:14px;font-size:.74rem;color:#9c8d7b;z-index:5}
+.ground{position:absolute;left:0;right:0;bottom:0;height:64px;background:
+  repeating-linear-gradient(45deg,#33291d 0 8px,#2b231a 8px 16px);border-top:1px solid #4a3a26}
+.mixer{position:absolute;bottom:64px;right:34px;width:200px;height:150px}
+.mixer .drum{position:absolute;right:14px;bottom:26px;width:118px;height:112px;border-radius:50% 50% 46% 46%;background:conic-gradient(from 0deg,#c8821f,#e8a13a 25%,#a9681a 50%,#e8a13a 75%,#c8821f);box-shadow:inset 0 0 24px rgba(0,0,0,.5),0 10px 22px rgba(0,0,0,.45);animation:spin 9s linear infinite}
+.mixer .drum:after{content:"";position:absolute;inset:26px;border-radius:50%;border:3px dashed rgba(0,0,0,.28)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.mixer .frame{position:absolute;left:6px;bottom:0;width:74px;height:96px;border:4px solid #6c5a3f;border-top:none;border-radius:0 0 8px 8px}
+.mixer .wheel{position:absolute;left:26px;bottom:-6px;width:26px;height:26px;border-radius:50%;background:#3b332a;border:4px solid #6c5a3f;animation:spin 2.6s linear infinite}
+.mixer .chute{position:absolute;left:-30px;bottom:64px;width:74px;height:12px;border-radius:4px;background:linear-gradient(90deg,#8a6a2c,#c8821f);transform:rotate(18deg);transform-origin:right center}
+.drop{position:absolute;left:8px;bottom:78px;width:10px;height:10px;border-radius:3px;background:var(--sand);animation:drop 1.8s linear infinite}
+.drop:nth-of-type(2){animation-delay:.45s;background:#b7a48b}
+.drop:nth-of-type(3){animation-delay:.9s;background:#8d7a63}
+.drop:nth-of-type(4){animation-delay:1.35s;background:#c8b49a}
+@keyframes drop{0%{transform:translate(0,-6px);opacity:0}20%{opacity:1}100%{transform:translate(-24px,54px) rotate(160deg);opacity:0}}
+.barrow{position:absolute;bottom:64px;left:44px;width:132px;height:66px}
+.barrow .tray{position:absolute;left:0;right:18px;bottom:12px;height:38px;background:linear-gradient(180deg,#8d7a63,#6d5c47);clip-path:polygon(0 0,100% 0,86% 100%,10% 100%);border-radius:3px}
+.barrow .mix{position:absolute;left:6px;right:26px;bottom:34px;height:16px;border-radius:10px 10px 0 0;background:linear-gradient(180deg,#b9a58a,#8d7a63)}
+.barrow .wheel{position:absolute;right:6px;bottom:0;width:26px;height:26px;border-radius:50%;background:#3b332a;border:4px solid #6c5a3f;animation:spin 3.4s linear infinite}
+.barrow .leg{position:absolute;left:2px;bottom:0;width:5px;height:16px;background:#6c5a3f}
+.pile{position:absolute;bottom:64px;left:196px;width:120px;height:44px;background:linear-gradient(180deg,#c8b49a,#9c8871);clip-path:polygon(0 100%,50% 0,100% 100%);opacity:.95}
+.shovel{position:absolute;bottom:70px;left:330px;width:8px;height:78px;background:#7a6446;border-radius:4px;transform:rotate(14deg)}
+.shovel:after{content:"";position:absolute;left:-9px;bottom:-16px;width:26px;height:22px;border-radius:0 0 12px 12px;background:#9aa0a6}
+.tagbadge{position:absolute;bottom:14px;right:26px;background:rgba(23,21,18,.82);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:.8rem;color:#e6d9c8;z-index:4}
+.tagbadge b{color:var(--ac)}
+
+/* sections */
+section{padding:64px 0;border-bottom:1px solid var(--line)}
+.sec-head{max-width:70ch;margin-bottom:26px}
+.sec-head p{color:var(--mut)}
+.eyebrow{color:var(--ac);font-size:.82rem;letter-spacing:1.4px;margin-bottom:6px}
+
+/* calculator */
+.calc{display:grid;grid-template-columns:1.05fr .95fr;gap:26px;align-items:start}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.field{margin-bottom:18px}
+.field label{display:block;font-size:.92rem;margin-bottom:7px;color:#f0e6d9}
+.field .row{display:flex;align-items:center;gap:12px}
+.field input[type=range]{flex:1;-webkit-appearance:none;height:6px;border-radius:6px;background:#3d3327;outline:none}
+.field input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:var(--ac);border:2px solid #1a1712;cursor:pointer}
+.field input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--ac);border:2px solid #1a1712;cursor:pointer}
+.val{min-width:80px;text-align:center;background:#2c251d;border:1px solid var(--line);border-radius:9px;padding:4px 8px;font-weight:700;color:var(--ac);font-variant-numeric:tabular-nums}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button{flex:1 1 auto;min-width:96px;background:#2c251d;border:1px solid var(--line);color:#e6d9c8;border-radius:10px;padding:9px 10px;font-size:.88rem;cursor:pointer;font-family:inherit;transition:.16s}
+.seg button:hover{border-color:#5c4b32}
+.seg button[aria-pressed=true]{background:#4a3a1e;border-color:var(--ac2);color:#fff;box-shadow:inset 0 0 0 1px rgba(232,161,58,.4)}
+.presets{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 20px}
+.presets button{background:#2c251d;border:1px dashed #5c4b32;color:#e0d3c2;border-radius:999px;padding:7px 13px;font-size:.84rem;cursor:pointer;font-family:inherit}
+.presets button:hover{background:#3a2f22}
+.res{background:linear-gradient(180deg,#33291c,#251f18);border:1px solid #5c4b32;border-radius:var(--r);padding:22px;position:sticky;top:76px}
+.res .lab{color:var(--mut);font-size:.86rem}
+.res .big{font-size:clamp(2rem,6.5vw,2.9rem);font-weight:800;color:#fff;line-height:1.2;font-variant-numeric:tabular-nums}
+.res .big small{font-size:.9rem;color:var(--ac);font-weight:700;margin-inline-start:8px}
+.res .alt{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.res .alt div{background:#241f18;border:1px solid var(--line);border-radius:11px;padding:10px 12px}
+.res .alt b{display:block;color:var(--ac);font-size:1.1rem;font-variant-numeric:tabular-nums}
+.res .alt span{font-size:.8rem;color:var(--mut)}
+.break{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}
+.break h4{margin:0 0 10px;font-size:.92rem;color:#f0e6d9;font-weight:700}
+.break ul{list-style:none;margin:0;padding:0;font-size:.87rem}
+.break li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dashed rgba(255,255,255,.07);color:var(--mut)}
+.break li b{color:#f6efe6;font-variant-numeric:tabular-nums}
+.note{font-size:.85rem;color:var(--mut);margin-top:14px}
+.note.warn{color:#ffc3ad;background:rgba(255,155,122,.09);border:1px solid rgba(255,155,122,.3);border-radius:10px;padding:10px 12px}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--ac2);color:#1a1305;border:none;border-radius:11px;padding:11px 18px;font-size:.94rem;font-weight:700;cursor:pointer;font-family:inherit;transition:.16s}
+.btn:hover{background:var(--ac)}
+.btn.ghost{background:transparent;border:1px solid #5c4b32;color:#e6d9c8}
+.btn.ghost:hover{background:#2e281f}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+
+/* table */
+.tblwrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:#241f18}
+table{width:100%;border-collapse:collapse;font-size:.92rem;min-width:620px}
+th,td{padding:12px 14px;text-align:right;border-bottom:1px solid var(--line)}
+thead th{background:#2e271e;color:#f0e6d9;font-weight:700;font-size:.88rem}
+tbody tr:hover{background:#2a241c}
+tbody td b{color:var(--ac)}
+tbody tr:last-child td{border-bottom:none}
+
+/* cards */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.card h3{color:#f6efe6;margin-bottom:6px}
+.card p{color:var(--mut);font-size:.92rem;margin:0}
+.card .ic{width:34px;height:34px;border-radius:10px;background:#4a3a1e;color:var(--ac);display:grid;place-items:center;font-weight:800;margin-bottom:10px}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:10px}
+details summary{cursor:pointer;font-weight:700;color:#f6efe6;font-size:.97rem}
+details p{color:var(--mut);font-size:.92rem;margin:10px 0 0}
+footer{padding:40px 0 54px;color:var(--mut);font-size:.9rem}
+footer .inner{max-width:1180px;margin:0 auto;padding:0 20px;display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between;align-items:center}
+footer .links{display:flex;gap:14px;flex-wrap:wrap}
+.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);background:#4a3a1e;border:1px solid var(--ac2);color:#fff;border-radius:999px;padding:10px 20px;font-size:.88rem;opacity:0;pointer-events:none;transition:.25s;z-index:80}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:920px){
+  .hero .inner{grid-template-columns:1fr;padding:44px 20px 80px}
+  .scene{height:290px}
+  .calc{grid-template-columns:1fr}
+  .res{position:static}
+  .grid3{grid-template-columns:1fr}
+}
+@media(max-width:520px){
+  .hero .inner{padding:36px 18px 72px}
+  .scene{height:262px}
+  .mixer{right:12px;transform:scale(.82);transform-origin:bottom right}
+  .barrow{left:14px;transform:scale(.86);transform-origin:bottom left}
+  .pile{left:130px;width:88px;height:34px}
+  .shovel{display:none}
+  nav.mainnav a{padding:6px 8px;font-size:.85rem}
+  .res .alt{grid-template-columns:1fr}
+  section{padding:48px 0}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="inner">
+    <div class="brand"><span class="badge">AK125</span> Eng Amer Karim</div>
+    <nav class="mainnav">
+      <a href="#calc">الحاسبة</a>
+      <a href="#khalta">جدول الخلطات</a>
+      <a href="#tanfeez">التنفيذ</a>
+      <a href="#asela">أسئلة</a>
+    </nav>
+    <button class="snd" id="sndBtn" aria-pressed="true">الصوت: مفتوح</button>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="inner">
+    <div>
+      <h1>مكونات الخلطة الخرسانية <span class="hl">بالحساب</span> لا بالتخمين</h1>
+      <p class="lead">أدخل أبعاد العنصر ونسبة الخلط، وستحصل على شكاير الأسمنت والرمل والزلط والمياه بعدد خلطات الخلاطة، على معامل الحجم الجاف ١٫٥٤ ونسبة هالك تختارها. الحساب يصلح لسقف أو عمود أو قاعدة أو كمرة، ويظهر لك كل خطوة في الطريق من الحجم الصافي إلى الشكارة الأخيرة.</p>
+      <div class="chips">
+        <span class="chip">معامل الحجم الجاف <b>١٫٥٤</b></span>
+        <span class="chip">كثافة الأسمنت <b>١٤٤٠ كجم/م³</b></span>
+        <span class="chip">النتيجة تُحدَّث لحظيًا</span>
+      </div>
+    </div>
+    <div class="scene" aria-hidden="true">
+      <div class="cap">خلاطة موقع ومقطورة نقل الخلطة</div>
+      <div class="ground"></div>
+      <div class="mixer">
+        <span class="frame"></span>
+        <span class="drum"></span>
+        <span class="chute"></span>
+        <span class="wheel"></span>
+      </div>
+      <span class="drop"></span><span class="drop"></span><span class="drop"></span><span class="drop"></span>
+      <div class="barrow"><span class="mix"></span><span class="tray"></span><span class="leg"></span><span class="wheel"></span></div>
+      <div class="pile"></div>
+      <div class="shovel"></div>
+      <div class="tagbadge">خلطة <b id="sceneMix">١ : ٢ : ٤</b></div>
+    </div>
+  </div>
+</div>
+
+<section id="calc">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">الحاسبة</div>
+      <h2>احسب مكونات الخلطة لعنصرك</h2>
+      <p>الحساب يبدأ من الحجم الصافي للعنصر، ثم يُحوَّل إلى حجم جاف بمعامل ١٫٥٤ لأن الرمل والزلط يحتويان على فراغات تُملأ بالأسمنت والمياه. بعدها تُقسم الأجزاء على نسبة الخلط وتُضاف نسبة الهالك.</p>
+    </div>
+
+    <div class="calc">
+      <div class="panel">
+        <div class="presets" id="presets">
+          <button type="button" data-p="slab">سقف ٥ × ٤ × ١٥ سم</button>
+          <button type="button" data-p="col">عمود ٣٠ × ٦٠ × ٣ م</button>
+          <button type="button" data-p="foot">قاعدة ٢ × ٢ × ٤٠ سم</button>
+          <button type="button" data-p="beam">كمرة ٤ م × ٢٥ × ٥٠ سم</button>
+        </div>
+
+        <div class="field">
+          <label id="typLbl">نوع العنصر</label>
+          <div class="seg" id="typSeg" role="group" aria-labelledby="typLbl">
+            <button type="button" data-v="slab" aria-pressed="true">سقف</button>
+            <button type="button" data-v="col" aria-pressed="false">عمود</button>
+            <button type="button" data-v="foot" aria-pressed="false">قاعدة</button>
+            <button type="button" data-v="beam" aria-pressed="false">كمرة</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="len" id="lenLbl">الطول</label>
+          <div class="row"><input id="len" type="range" min="0.3" max="20" step="0.1" value="5"><span class="val" id="lenV">٥ م</span></div>
+        </div>
+        <div class="field">
+          <label for="wid" id="widLbl">العرض</label>
+          <div class="row"><input id="wid" type="range" min="0.15" max="20" step="0.05" value="4"><span class="val" id="widV">٤ م</span></div>
+        </div>
+        <div class="field">
+          <label for="hgt" id="hgtLbl">السماكة أو الارتفاع (سم)</label>
+          <div class="row"><input id="hgt" type="range" min="5" max="400" step="5" value="15"><span class="val" id="hgtV">١٥ سم</span></div>
+        </div>
+        <div class="field">
+          <label for="cnt">عدد العناصر</label>
+          <div class="row"><input id="cnt" type="range" min="1" max="50" step="1" value="1"><span class="val" id="cntV">١</span></div>
+        </div>
+
+        <div class="field">
+          <label id="mixLbl">نسبة الخلط (أسمنت : رمل : زلط)</label>
+          <div class="seg" id="mixSeg" role="group" aria-labelledby="mixLbl">
+            <button type="button" data-v="153" aria-pressed="false">١ : ١٫٥ : ٣</button>
+            <button type="button" data-v="124" aria-pressed="true">١ : ٢ : ٤</button>
+            <button type="button" data-v="136" aria-pressed="false">١ : ٣ : ٦</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="waste">نسبة الهالك</label>
+          <div class="row"><input id="waste" type="range" min="0" max="15" step="1" value="5"><span class="val" id="wasteV">٥٪</span></div>
+        </div>
+
+        <div class="field">
+          <label id="bagLbl">وزن شيكارة الأسمنت</label>
+          <div class="seg" id="bagSeg" role="group" aria-labelledby="bagLbl">
+            <button type="button" data-v="50" aria-pressed="true">٥٠ كجم</button>
+            <button type="button" data-v="25" aria-pressed="false">٢٥ كجم</button>
+          </div>
+        </div>
+
+        <div class="field" style="margin-bottom:0">
+          <label id="mxlLbl">سعة الخلاطة</label>
+          <div class="seg" id="mxlSeg" role="group" aria-labelledby="mxlLbl">
+            <button type="button" data-v="0.15" aria-pressed="false">٠٫١٥ م³</button>
+            <button type="button" data-v="0.25" aria-pressed="true">٠٫٢٥ م³</button>
+            <button type="button" data-v="0.4" aria-pressed="false">٠٫٤ م³</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="res" id="resCard">
+        <div class="lab">الأسمنت المطلوب</div>
+        <div class="big"><span id="bagsOut">٢٠</span><small>شيكارة</small></div>
+        <div class="alt">
+          <div><b id="sandOut">١٫٣٩ م³</b><span>رمل</span></div>
+          <div><b id="gravOut">٢٫٧٧ م³</b><span>زلط</span></div>
+        </div>
+        <div class="alt" style="margin-top:10px">
+          <div><b id="waterOut">٤٩٩ لتر</b><span>مياه</span></div>
+          <div><b id="batchOut">١٣</b><span>خلطة</span></div>
+        </div>
+
+        <div class="break">
+          <h4>خطوات الحساب</h4>
+          <ul id="breakList"></ul>
+        </div>
+
+        <div id="warnBox" class="note warn" hidden></div>
+        <div class="note">الحجم الصافي: <b id="netOut" style="color:#f6efe6">٣٫٠٠ م³</b> — الحجم الجاف: <b id="dryOut" style="color:#f6efe6">٤٫٦٢ م³</b></div>
+
+        <div class="actions">
+          <button class="btn" id="copyBtn" type="button">انسخ النتيجة</button>
+          <button class="btn ghost" id="resetBtn" type="button">إعادة الضبط</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="khalta">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">الجدول المرجعي</div>
+      <h2>نسب الخلط الشائعة واستخدام كل واحدة</h2>
+      <p>الأرقام محسوبة على معامل حجم جاف ١٫٥٤ وكثافة أسمنت ١٤٤٠ كجم لكل متر مكعب. النسبة الأقوى تحتاج أسمنتًا أكثر وتُستخدم حيث توجد أحمال كبيرة، والنسبة الأضعف تصلح للأعمال غير الإنشائية.</p>
+    </div>
+    <div class="tblwrap">
+      <table>
+        <thead><tr><th>الخلطة</th><th>الأسمنت لكل م³</th><th>الرمل لكل م³</th><th>الزلط لكل م³</th><th>الاستخدام المعتاد</th></tr></thead>
+        <tbody id="mixTable"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="tanfeez">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">التنفيذ</div>
+      <h2>ستة أمور تُفسد الخلطة الصحيحة</h2>
+      <p>الحساب يعطي الكميات، والتنفيذ هو الذي يعطي المقاومة. هذه النقاط الست هي أكثر ما يفرق بين خرسانة تحمل وأخرى تتفتت بعد سنة.</p>
+    </div>
+    <div class="grid3">
+      <div class="card"><div class="ic">١</div><h3>مياه زيادة</h3><p>زيادة الماء لتسهيل الصب هي أشهر سبب لضعف الخرسانة: كل لتر زائد يخفض المقاومة ويترك مسامًا بعد الجفاف. الماء يضاف بالوزن لا بالعين، والنسبة المعتادة نصف وزن الأسمنت.</p></div>
+      <div class="card"><div class="ic">٢</div><h3>خلط غير متجانس</h3><p>الخلاطة تحتاج وقتًا كافيًا ليختلط الأسمنت بالركام تمامًا. الخلط السريع يترك كتل أسمنت جافة داخل الخلطة، وتظهر ضعيفة بعد الفك.</p></div>
+      <div class="card"><div class="ic">٣</div><h3>ركام غير نظيف</h3><p>الرمل المخلوط بالطين أو الزلط المغطى بالغبار يمنع التصاق الأسمنت بالركام. الركام النظيف شرط للمقاومة، واختبار بسيط باليد يكشف الطين.</p></div>
+      <div class="card"><div class="ic">٤</div><h3>معالجة متأخرة</h3><p>الخرسانة تحتاج ماء للتفاعل بعد الصب. الرش يبدأ بعد ساعات قليلة ويستمر سبعة أيام على الأقل، وإهمال المعالجة يترك سطحًا متفتتًا مهما كانت الخلطة قوية.</p></div>
+      <div class="card"><div class="ic">٥</div><h3>صب على ارتفاع</h3><p>إلقاء الخلطة من ارتفاع كبير يفصل الزلط عن المونة. الصب يكون قريبًا من مكانه، والدمك بالهزاز يخرج الهواء المحبوس بلا إفراط يسبب الانفصال.</p></div>
+      <div class="card"><div class="ic">٦</div><h3>فك شدة مبكر</h3><p>فك الشدة قبل أن تكتسب الخرسانة مقاومتها يُحمّل العنصر قبل أوانه. المدة تعتمد على نوع العنصر والجو، والاحتياط فيها أرخص بكثير من إعادة العمل.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="asela">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">أسئلة</div>
+      <h2>أسئلة تُسأل عند الحساب</h2>
+    </div>
+    <details><summary>لماذا يُضرب الحجم في ١٫٥٤؟</summary><p>لأن الرمل والزلط يُورَّدان ويُقاسان بحجمهما السائب الذي يحتوي على فراغات بين الحبيبات. الأسمنت والمياه يملآن هذه الفراغات، والحجم الجاف الناتج عن الجمع أكبر من حجم الخرسانة النهائي. معامل ١٫٥٤ قيمة عملية شائعة تقرّب هذه الزيادة، وقد تختلف قليلًا حسب شكل الحبيبات ونسبة الرطوبة.</p></details>
+    <details><summary>هل الشكاير تُقرَّب لأعلى دائمًا؟</summary><p>نعم في الشراء. الحساب يعطي كسر شيكارة، ولا يمكن شراء جزء منها، فالتقريب لأعلى يضمن ألا تنقص الكمية في منتصف الصب. الحاسبة تعرض الرقم الصحيح قبل التقريب وبعده حتى ترى الفرق.</p></details>
+    <details><summary>كيف أحسب عدد الخلطات؟</summary><p>بقسمة الحجم الصافي على سعة الخلاطة وتقريب الناتج لأعلى. الخلاطة لا تُملأ إلى حدها الأقصى عمليًا، فإذا كانت الخلطة قريبة من السعة القصوى يُفضّل حساب خلطة إضافية.</p></details>
+    <details><summary>هل نسبة الهالك ثابتة؟</summary><p>لا. ٥٪ مناسبة للعناصر الكبيرة المرصوصة، وتزيد إلى ٨–١٠٪ في العناصر الصغيرة أو الأعمال التي تُنقل فيها الخلطة مسافة طويلة أو تُصب في شدة كثيفة التسليح.</p></details>
+    <details><summary>هل تنفع نفس النسب لكل العناصر؟</summary><p>النسب تختلف بحسب الأحمال وطريقة التنفيذ، والعناصر المعرضة للرطوبة أو الكبريتات تحتاج أسمنتًا مقاومًا ونسبًا خاصة. هذه الحاسبة للأعمال المعتادة، أما المنشآت المهمة فتحتاج تصميم خلطة معتمدًا من معمل.</p></details>
+  </div>
+</section>
+
+<footer>
+  <div class="inner">
+    <div>Eng Amer Karim · AK125 — حاسبة مكونات الخلطة الخرسانية</div>
+    <div class="links">
+      <a href="https://eng-amer-karim.vercel.app/" target="_blank" rel="noopener">الموقع</a>
+      <a href="https://cv-amer.vercel.app/" target="_blank" rel="noopener">السيرة</a>
+      <a href="https://github.com/amerkarimhm" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</footer>
+<div class="toast" id="toast">تم النسخ</div>
+<script>
+(function(){
+  "use strict";
+  var AR=["٠","١","٢","٣","٤","٥","٦","٧","٨","٩"];
+  function ar(s){return String(s).replace(/[0-9]/g,function(d){return AR[+d];});}
+  function fmt(n,dec){
+    dec=dec||0;
+    var s=Math.abs(n).toFixed(dec), parts=s.split(".");
+    parts[0]=parts[0].replace(/\B(?=(\d{3})+(?!\d))/g,"٬");
+    return (n<0?"−":"")+ar(parts.join("٫"));
+  }
+  function fmtM(n){ var s=(Math.round(n*100)/100).toFixed(2).replace(/\.?0+$/,""); return ar(s.replace(".","٫"))+" م"; }
+
+  var MIX={ "153":{a:1,b:1.5,c:3,label:"١ : ١٫٥ : ٣"}, "124":{a:1,b:2,c:4,label:"١ : ٢ : ٤"}, "136":{a:1,b:3,c:6,label:"١ : ٣ : ٦"} };
+  var TYP={
+    slab:{len:"الطول",wid:"العرض",hgt:"السماكة (سم)"},
+    col:{len:"العرض (م)",wid:"العمق (م)",hgt:"الارتفاع (سم)"},
+    foot:{len:"الطول",wid:"العرض",hgt:"الارتفاع (سم)"},
+    beam:{len:"الطول",wid:"العرض",hgt:"الارتفاع (سم)"}
+  };
+  var DENS=1440, DRY=1.54, WC=0.5;
+  var state={typ:"slab",len:5,wid:4,hgt:15,cnt:1,mix:"124",waste:5,bag:50,mixer:0.25};
+
+  function compute(st){
+    var h=st.hgt/100;
+    var one=st.len*st.wid*h;
+    var net=one*st.cnt;
+    var dry=net*DRY;
+    var m=MIX[st.mix], sum=m.a+m.b+m.c;
+    var cemVol=dry*m.a/sum, sandVol=dry*m.b/sum, gravVol=dry*m.c/sum;
+    var cemKg=cemVol*DENS;
+    var w=1+st.waste/100;
+    var cemKgW=cemKg*w, bagsExact=cemKgW/st.bag, bags=Math.ceil(bagsExact);
+    var sandW=sandVol*w, gravW=gravVol*w, waterL=cemKgW*WC;
+    var batches=Math.ceil(net/st.mixer);
+    return {one:one,net:net,dry:dry,sum:sum,cemVol:cemVol,sandVol:sandVol,gravVol:gravVol,
+      cemKg:cemKg,cemKgW:cemKgW,bagsExact:bagsExact,bags:bags,sandW:sandW,gravW:gravW,waterL:waterL,
+      batches:batches,mixLabel:m.label,perM3Cem:1440*DRY*m.a/sum};
+  }
+
+  var ids=["len","wid","hgt","cnt","waste"];
+  var els={}; ids.forEach(function(k){ els[k]=document.getElementById(k); });
+
+  function setSeg(id,val){
+    var box=document.getElementById(id); if(!box) return;
+    var bs=box.querySelectorAll("button");
+    for(var i=0;i<bs.length;i++) bs[i].setAttribute("aria-pressed", bs[i].getAttribute("data-v")===String(val)?"true":"false");
+  }
+
+  function render(){
+    var r=compute(state);
+    els.len.value=state.len; els.wid.value=state.wid; els.hgt.value=state.hgt;
+    els.cnt.value=state.cnt; els.waste.value=state.waste;
+    document.getElementById("lenV").textContent=fmtM(state.len);
+    document.getElementById("widV").textContent=fmtM(state.wid);
+    document.getElementById("hgtV").textContent=fmt(state.hgt)+" سم";
+    document.getElementById("cntV").textContent=fmt(state.cnt);
+    document.getElementById("wasteV").textContent=fmt(state.waste)+"٪";
+    setSeg("typSeg",state.typ); setSeg("mixSeg",state.mix);
+    setSeg("bagSeg",state.bag); setSeg("mxlSeg",state.mixer);
+    document.getElementById("lenLbl").textContent=TYP[state.typ].len;
+    document.getElementById("widLbl").textContent=TYP[state.typ].wid;
+    document.getElementById("hgtLbl").textContent=TYP[state.typ].hgt;
+
+    document.getElementById("bagsOut").textContent=fmt(r.bags);
+    document.getElementById("sandOut").textContent=fmt(r.sandW,2)+" م³";
+    document.getElementById("gravOut").textContent=fmt(r.gravW,2)+" م³";
+    document.getElementById("waterOut").textContent=fmt(Math.round(r.waterL))+" لتر";
+    document.getElementById("batchOut").textContent=fmt(r.batches);
+    document.getElementById("netOut").textContent=fmt(r.net,2)+" م³";
+    document.getElementById("dryOut").textContent=fmt(r.dry,2)+" م³";
+
+    function ltr(s){ return '<bdi dir="ltr">'+s+'</bdi>'; }
+    var rows=[
+      ["حجم العنصر الواحد "+ltr(fmt(state.len,2)+" × "+fmt(state.wid,2)+" × "+fmt(state.hgt/100,2)+" م"), fmt(r.one,3)+" م³"],
+      ["عدد العناصر "+ltr(fmt(state.cnt))+" → الحجم الصافي", fmt(r.net,3)+" م³"],
+      ["الحجم الجاف "+ltr("× "+fmt(DRY,2)), fmt(r.dry,3)+" م³"],
+      ["أسمنت "+ltr("("+fmt(MIX[state.mix].a)+" من "+fmt(r.sum)+")")+" "+ltr("× ١٤٤٠ كجم"), fmt(r.cemKg,1)+" كجم"],
+      ["رمل "+ltr("("+fmt(MIX[state.mix].b)+" من "+fmt(r.sum)+")"), fmt(r.sandVol,3)+" م³"],
+      ["زلط "+ltr("("+fmt(MIX[state.mix].c)+" من "+fmt(r.sum)+")"), fmt(r.gravVol,3)+" م³"],
+      ["بعد هالك "+fmt(state.waste)+"٪ — أسمنت", fmt(r.cemKgW,1)+" كجم"],
+      ["شكاير "+ltr(fmt(state.bag)+" كجم")+" قبل التقريب", fmt(r.bagsExact,2)+" شيكارة"],
+      ["مياه "+ltr("× ٠٫٥")+" من وزن الأسمنت", fmt(Math.round(r.waterL))+" لتر"],
+      ["عدد الخلطات على سعة "+ltr(fmt(state.mixer,2)+" م³"), fmt(r.batches)+" خلطة"]
+    ];
+    var html="";
+    for(var i=0;i<rows.length;i++){
+      html+='<li><span>'+rows[i][0]+'</span><b>'+rows[i][1]+'</b></li>';
+    }
+    document.getElementById("breakList").innerHTML=html;
+
+    var wb=document.getElementById("warnBox");
+    if(state.typ==="slab" && state.hgt<10){
+      wb.hidden=false; wb.textContent="سماكة أقل من ١٠ سم نادرة في الأسقف الخرسانية، وتحتاج مراجعة المصمم قبل التنفيذ، وكمية الخرسانة الناتجة قد لا تغطي سماكة الغطاء حول التسليح.";
+    } else if(r.bags<3 && r.net>0.2){
+      wb.hidden=false; wb.textContent="الكمية صغيرة: أقل من ثلاث شكاير أسمنت لخلطة واحدة. الخلط اليدوي في هذه الحالة أدق من تشغيل خلاطة بحجمها الكامل، وتأكد من تجانس الخلطة قبل الصب.";
+    } else if(state.waste>=10){
+      wb.hidden=false; wb.textContent="نسبة هالك "+fmt(state.waste)+"٪ مرتفعة. مناسبة للعناصر الصغيرة أو كثيفة التسليح، لكنها تزيد التكلفة في العناصر الكبيرة.";
+    } else { wb.hidden=true; }
+
+    var sm=document.getElementById("sceneMix"); if(sm) sm.textContent=MIX[state.mix].label;
+    window.__kharasana=window.__kharasana||{};
+    window.__kharasana.last=r; window.__kharasana.state=Object.assign({},state);
+    return r;
+  }
+
+  /* audio */
+  var sndOn=true, actx=null;
+  function ac(){ if(!actx){ try{ actx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){ actx=null; } } return actx; }
+  function tone(freq,dur,type,vol,delay,slide){
+    if(!sndOn) return; var c=ac(); if(!c) return;
+    var t0=c.currentTime+(delay||0);
+    var o=c.createOscillator(), g=c.createGain();
+    o.type=type||"sine"; o.frequency.setValueAtTime(freq,t0);
+    if(slide) o.frequency.exponentialRampToValueAtTime(Math.max(60,slide),t0+dur);
+    g.gain.setValueAtTime(0,t0);
+    g.gain.linearRampToValueAtTime(vol||0.05,t0+0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001,t0+dur);
+    o.connect(g); g.connect(c.destination); o.start(t0); o.stop(t0+dur+0.03);
+  }
+  function clunk(){ tone(180,0.09,"square",0.035,0,90); }
+  function chime(){ tone(620,0.13,"sine",0.05,0); tone(830,0.15,"sine",0.045,0.1); }
+  var sb=document.getElementById("sndBtn");
+  sb.addEventListener("click",function(){
+    sndOn=!sndOn; sb.setAttribute("aria-pressed",sndOn?"true":"false");
+    sb.textContent="الصوت: "+(sndOn?"مفتوح":"مقفول"); if(sndOn) clunk();
+  });
+
+  els.len.addEventListener("input",function(){ state.len=+this.value; render(); });
+  els.wid.addEventListener("input",function(){ state.wid=+this.value; render(); });
+  els.hgt.addEventListener("input",function(){ state.hgt=+this.value; render(); });
+  els.cnt.addEventListener("input",function(){ state.cnt=+this.value; render(); clunk(); });
+  els.waste.addEventListener("input",function(){ state.waste=+this.value; render(); clunk(); });
+
+  function segBind(id,key,num){
+    document.getElementById(id).addEventListener("click",function(e){
+      var b=e.target.closest("button"); if(!b) return;
+      var v=b.getAttribute("data-v"); state[key]= num?parseFloat(v):v; render(); clunk();
+    });
+  }
+  segBind("typSeg","typ",false); segBind("mixSeg","mix",false);
+  segBind("bagSeg","bag",true); segBind("mxlSeg","mixer",true);
+
+  var PRESETS={
+    slab:{typ:"slab",len:5,wid:4,hgt:15,cnt:1},
+    col:{typ:"col",len:0.3,wid:0.6,hgt:300,cnt:4},
+    foot:{typ:"foot",len:2,wid:2,hgt:40,cnt:1},
+    beam:{typ:"beam",len:4,wid:0.25,hgt:50,cnt:3}
+  };
+  document.getElementById("presets").addEventListener("click",function(e){
+    var b=e.target.closest("button"); if(!b) return;
+    var p=PRESETS[b.getAttribute("data-p")]; if(!p) return;
+    state=Object.assign({},state,p); render(); clunk();
+  });
+  document.getElementById("resetBtn").addEventListener("click",function(){
+    state={typ:"slab",len:5,wid:4,hgt:15,cnt:1,mix:"124",waste:5,bag:50,mixer:0.25};
+    render(); clunk();
+  });
+
+  function toast(msg){
+    var t=document.getElementById("toast"); t.textContent=msg; t.classList.add("on");
+    clearTimeout(toast._t); toast._t=setTimeout(function(){ t.classList.remove("on"); },1900);
+  }
+  document.getElementById("copyBtn").addEventListener("click",function(){
+    var r=compute(state);
+    var txt="مكونات الخلطة "+r.mixLabel+" لعنصر "+TYP[state.typ].len.toLowerCase()+"\n"
+      +"الحجم الصافي: "+fmt(r.net,3)+" م³ — الجاف: "+fmt(r.dry,3)+" م³\n"
+      +"أسمنت: "+fmt(r.bags)+" شيكارة ("+fmt(state.bag)+" كجم) = "+fmt(r.cemKgW,1)+" كجم\n"
+      +"رمل: "+fmt(r.sandW,2)+" م³\nزلط: "+fmt(r.gravW,2)+" م³\nمياه: "+fmt(Math.round(r.waterL))+" لتر\n"
+      +"عدد الخلطات: "+fmt(r.batches)+"\nEng Amer Karim · AK125";
+    function fallback(t){
+      var ta=document.createElement("textarea"); ta.value=t; ta.style.position="fixed"; ta.style.opacity="0";
+      document.body.appendChild(ta); ta.select();
+      try{ document.execCommand("copy"); toast("تم نسخ النتيجة"); chime(); }catch(e){ toast("تعذّر النسخ"); }
+      document.body.removeChild(ta);
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(function(){ toast("تم نسخ النتيجة"); chime(); }, function(){ fallback(txt); });
+    } else fallback(txt);
+  });
+
+  (function(){
+    var tb=document.getElementById("mixTable"), html="";
+    Object.keys(MIX).forEach(function(k){
+      var m=MIX[k], s=m.a+m.b+m.c;
+      var cem=1440*DRY*m.a/s, sand=DRY*m.b/s, grav=DRY*m.c/s;
+      var use = k==="153" ? "عناصر بأحمال عالية وأغطية قليلة" : (k==="124" ? "الأكثر استخدامًا في الأسقف والأعمدة" : "أعمال غير إنشائية وردم وترميم");
+      html+="<tr><td><b>"+m.label+"</b></td><td>"+fmt(cem)+" كجم ("+fmt(cem/50,1)+" شيكارة)</td><td>"+fmt(sand,2)+" م³</td><td>"+fmt(grav,2)+" م³</td><td>"+use+"</td></tr>";
+    });
+    tb.innerHTML=html;
+  })();
+
+  window.__kharasana={compute:compute,render:render,setState:function(s){state=Object.assign({},state,s);return render();},state:state};
+  render();
+})();
+</script>
+</body>
+</html>
